@@ -2,6 +2,15 @@
 
 All notable changes to `cuttly-laravel` will be documented in this file
 
+## 3.0.1 - 2026-12-03
+
+### What's Changed
+
+* fix: run the live Cutt.ly tests once and throttle them to the API limit by @3m1n3nc3 in https://github.com/toneflix/cuttly-laravel/pull/3
+* fix: tag each live test so the live job selects them by @3m1n3nc3 in https://github.com/toneflix/cuttly-laravel/pull/4
+
+**Full Changelog**: https://github.com/toneflix/cuttly-laravel/compare/3.0.0...3.0.1
+
 ## 3.0.0 - 2026-12-03
 
 ### What's Changed
