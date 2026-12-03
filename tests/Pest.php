@@ -11,6 +11,7 @@
 |
 */
 
+use Dotenv\Dotenv;
 use Toneflix\Cuttly\Tests\TestCase;
 
 uses(TestCase::class)->in(__DIR__);
@@ -29,7 +30,7 @@ uses(TestCase::class)->in(__DIR__);
 function loadEnv()
 {
     // Load the .env file
-    $dotenv = \Dotenv\Dotenv::createImmutable(__DIR__.'/..');
+    $dotenv = Dotenv::createImmutable(__DIR__.'/..');
 
     $dotenv->safeLoad();
 }
