@@ -11,14 +11,21 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: true
+      # The feature tests call the live Cutt.ly API, so keep concurrency low
+      max-parallel: 4
       matrix:
         os: [ubuntu-latest, windows-latest]
-        php: [8.2, 8.3]
-        laravel: [11.*]
+        php: [8.2, 8.3, 8.4]
+        laravel: [12.*, 13.*]
         stability: [prefer-lowest, prefer-stable]
         include:
-          - laravel: 11.*
-            testbench: 9.*
+          - laravel: 12.*
+            testbench: 10.*
+          - laravel: 13.*
+            testbench: 11.*
+        exclude:
+          # Laravel 13 requires PHP 8.3 or newer
+          - laravel: 13.*
             php: 8.2
 
     name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
@@ -69,13 +76,3 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./build/logs/clover.xml
-  call-run-tests-l10:
-    uses: ./.github/workflows/run-tests-l10.yml
-    secrets:
-      CUTTLY_API_KEY: ${{ secrets.CUTTLY_API_KEY }}
-      CUTTLY_TEAM_API_KEY: ${{ secrets.CUTTLY_TEAM_API_KEY }}
-  call-run-tests-l9:
-    uses: ./.github/workflows/run-tests-l9.yml
-    secrets:
-      CUTTLY_API_KEY: ${{ secrets.CUTTLY_API_KEY }}
-      CUTTLY_TEAM_API_KEY: ${{ secrets.CUTTLY_TEAM_API_KEY }}
