@@ -1,10 +1,10 @@
 # Cutt.ly Laravel
 
 [![Run Tests](https://github.com/toneflix/cuttly-laravel/actions/workflows/run-tests.yml/badge.svg)](https://github.com/toneflix/cuttly-laravel/actions/workflows/run-tests.yml)
-[![Latest Stable Version](https://img.shields.io/packagist/v/toneflix-code/cuttly-laravel.svg)](https://packagist.org/packages/toneflix-code/cuttly-laravel)
-[![Total Downloads](https://img.shields.io/packagist/dt/toneflix-code/cuttly-laravel.svg)](https://packagist.org/packages/toneflix-code/cuttly-laravel)
-[![License](https://img.shields.io/packagist/l/toneflix-code/cuttly-laravel.svg)](https://packagist.org/packages/toneflix-code/cuttly-laravel)
-[![PHP Version Require](https://img.shields.io/packagist/dependency-v/toneflix-code/cuttly-laravel/php)](https://packagist.org/packages/toneflix-code/cuttly-laravel)
+[![Latest Stable Version](https://img.shields.io/packagist/v/toneflix/cuttly-laravel.svg)](https://packagist.org/packages/toneflix/cuttly-laravel)
+[![Total Downloads](https://img.shields.io/packagist/dt/toneflix/cuttly-laravel.svg)](https://packagist.org/packages/toneflix/cuttly-laravel)
+[![License](https://img.shields.io/packagist/l/toneflix/cuttly-laravel.svg)](https://packagist.org/packages/toneflix/cuttly-laravel)
+[![PHP Version Require](https://img.shields.io/packagist/dependency-v/toneflix/cuttly-laravel/php)](https://packagist.org/packages/toneflix/cuttly-laravel)
 [![codecov](https://codecov.io/gh/toneflix/cuttly-laravel/graph/badge.svg?token=2O7aFulQ9P)](https://codecov.io/gh/toneflix/cuttly-laravel)
 
 Cutt.ly is a Link Management Platform with all features you need in one place. Shorten your links, track clicks, and boost your brand with our all-in-one URL Shortener. Create custom short links, generate QR codes, build link-in-bio pages, and gather feedback with surveys. Start optimizing your URLs today and see the impact!y, [Cuttly PHP](https://github.com/toneflix/cuttly-php) aims to work around the Cutt.ly API by providing a simple PHP wrapper arround it, on the other hand, this package has been curated to make installation and getting started a little easier for Laravel Artisans.
@@ -21,7 +21,7 @@ Please refere to [Cutt.ly API Documentation](https://cutt.ly/cuttly-api) for det
 You can install the package via composer:
 
 ```bash
-composer require toneflix-code/cuttly-laravel
+composer require toneflix/cuttly-laravel
 ```
 
 ## Upgrading
@@ -30,7 +30,7 @@ If you're coming from verson 1.x, you may not be able to upgrade to 2.x as versi
 
 ### From 2.x to 3.x
 
-Version 3.x supports Laravel 12 and 13 only, and moves the namespace from `ToneflixCode\Cuttly` to `Toneflix\Cuttly`. Update your imports, for example `use Toneflix\Cuttly\Facades\Cuttly;`. Classes from the underlying `ToneflixCode\CuttlyPhp` library keep their namespace.
+Version 3.x supports Laravel 12 and 13 only, and moves the namespace from `ToneflixCode\Cuttly` to `Toneflix\Cuttly`. The package is also renamed from `toneflix-code/cuttly-laravel` to `toneflix/cuttly-laravel`, so run `composer remove toneflix-code/cuttly-laravel && composer require toneflix/cuttly-laravel`, then update your imports, for example `use Toneflix\Cuttly\Facades\Cuttly;`. Classes from the underlying `ToneflixCode\CuttlyPhp` library keep their namespace.
 
 ## Package Discovery
 
