@@ -1,6 +1,6 @@
 <?php
 
-namespace ToneflixCode\Cuttly\Tests\Models;
+namespace Toneflix\Cuttly\Tests\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;

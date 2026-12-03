@@ -1,13 +1,13 @@
 <?php
 
-namespace ToneflixCode\Cuttly\Tests;
+namespace Toneflix\Cuttly\Tests;
 
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Orchestra\Testbench\TestCase as Orchestra;
-use ToneflixCode\Cuttly\CuttlyServiceProvider;
-use ToneflixCode\Cuttly\Tests\Database\Factories\UserFactory;
+use Toneflix\Cuttly\CuttlyServiceProvider;
+use Toneflix\Cuttly\Tests\Database\Factories\UserFactory;
 
 abstract class TestCase extends Orchestra
 {
@@ -22,7 +22,7 @@ abstract class TestCase extends Orchestra
         parent::setUp();
 
         Factory::guessFactoryNamesUsing(
-            fn (string $modelName) => 'ToneflixCode\\Cuttly\\Tests\\Database\\Factories\\'.
+            fn (string $modelName) => 'Toneflix\\Cuttly\\Tests\\Database\\Factories\\'.
                 class_basename(
                     $modelName
                 ).'Factory'

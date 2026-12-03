@@ -1,6 +1,6 @@
 <?php
 
-namespace ToneflixCode\Cuttly\Facades;
+namespace Toneflix\Cuttly\Facades;
 
 use Illuminate\Support\Facades\Facade;
 

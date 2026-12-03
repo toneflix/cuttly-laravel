@@ -1,6 +1,6 @@
 <?php
 
-use ToneflixCode\Cuttly\Cuttly;
+use Toneflix\Cuttly\Cuttly;
 
 beforeEach(function () {
     $this->link = 'https://facebook.com/marxemi';
