@@ -1,10 +1,10 @@
 <?php
 
-namespace ToneflixCode\Cuttly\Tests\Database\Factories;
+namespace Toneflix\Cuttly\Tests\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use ToneflixCode\Cuttly\Tests\Models\User;
+use Toneflix\Cuttly\Tests\Models\User;
 
 class UserFactory extends Factory
 {

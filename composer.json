@@ -1,5 +1,5 @@
 {
-  "name": "toneflix-code/cuttly-laravel",
+  "name": "toneflix/cuttly-laravel",
   "description": "A Laravel API wrapper for Cutt.ly API.",
   "keywords": [
     "api",
@@ -36,13 +36,13 @@
   },
   "autoload": {
     "psr-4": {
-      "ToneflixCode\\Cuttly\\": "src"
+      "Toneflix\\Cuttly\\": "src"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "ToneflixCode\\Cuttly\\Tests\\": "tests",
-      "ToneflixCode\\Cuttly\\Tests\\Database\\Factories\\": "tests/database/factories"
+      "Toneflix\\Cuttly\\Tests\\": "tests",
+      "Toneflix\\Cuttly\\Tests\\Database\\Factories\\": "tests/database/factories"
     }
   },
   "scripts": {
@@ -72,10 +72,10 @@
   "extra": {
     "laravel": {
       "providers": [
-        "ToneflixCode\\Cuttly\\CuttlyServiceProvider"
+        "Toneflix\\Cuttly\\CuttlyServiceProvider"
       ],
       "aliases": {
-        "Cuttly": "ToneflixCode\\Cuttly\\Facades\\Cuttly"
+        "Cuttly": "Toneflix\\Cuttly\\Facades\\Cuttly"
       }
     }
   }

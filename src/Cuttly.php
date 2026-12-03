@@ -1,6 +1,6 @@
 <?php
 
-namespace ToneflixCode\Cuttly;
+namespace Toneflix\Cuttly;
 
 use ToneflixCode\CuttlyPhp\Cuttly as CuttlyPhp;
 

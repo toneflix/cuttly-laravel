@@ -1,10 +1,10 @@
 # Cutt.ly Laravel
 
 [![Run Tests](https://github.com/toneflix/cuttly-laravel/actions/workflows/run-tests.yml/badge.svg)](https://github.com/toneflix/cuttly-laravel/actions/workflows/run-tests.yml)
-[![Latest Stable Version](https://img.shields.io/packagist/v/toneflix-code/cuttly-laravel.svg)](https://packagist.org/packages/toneflix-code/cuttly-laravel)
-[![Total Downloads](https://img.shields.io/packagist/dt/toneflix-code/cuttly-laravel.svg)](https://packagist.org/packages/toneflix-code/cuttly-laravel)
-[![License](https://img.shields.io/packagist/l/toneflix-code/cuttly-laravel.svg)](https://packagist.org/packages/toneflix-code/cuttly-laravel)
-[![PHP Version Require](https://img.shields.io/packagist/dependency-v/toneflix-code/cuttly-laravel/php)](https://packagist.org/packages/toneflix-code/cuttly-laravel)
+[![Latest Stable Version](https://img.shields.io/packagist/v/toneflix/cuttly-laravel.svg)](https://packagist.org/packages/toneflix/cuttly-laravel)
+[![Total Downloads](https://img.shields.io/packagist/dt/toneflix/cuttly-laravel.svg)](https://packagist.org/packages/toneflix/cuttly-laravel)
+[![License](https://img.shields.io/packagist/l/toneflix/cuttly-laravel.svg)](https://packagist.org/packages/toneflix/cuttly-laravel)
+[![PHP Version Require](https://img.shields.io/packagist/dependency-v/toneflix/cuttly-laravel/php)](https://packagist.org/packages/toneflix/cuttly-laravel)
 [![codecov](https://codecov.io/gh/toneflix/cuttly-laravel/graph/badge.svg?token=2O7aFulQ9P)](https://codecov.io/gh/toneflix/cuttly-laravel)
 
 Cutt.ly is a Link Management Platform with all features you need in one place. Shorten your links, track clicks, and boost your brand with our all-in-one URL Shortener. Create custom short links, generate QR codes, build link-in-bio pages, and gather feedback with surveys. Start optimizing your URLs today and see the impact!y, [Cuttly PHP](https://github.com/toneflix/cuttly-php) aims to work around the Cutt.ly API by providing a simple PHP wrapper arround it, on the other hand, this package has been curated to make installation and getting started a little easier for Laravel Artisans.
@@ -21,12 +21,16 @@ Please refere to [Cutt.ly API Documentation](https://cutt.ly/cuttly-api) for det
 You can install the package via composer:
 
 ```bash
-composer require toneflix-code/cuttly-laravel
+composer require toneflix/cuttly-laravel
 ```
 
 ## Upgrading
 
 If you're coming from verson 1.x, you may not be able to upgrade to 2.x as version is a complete rewrite of the package, with almost full support of entire cutt.ly API, version 1.x has been moved to the v1.x.x branch and will continue to recieve security patches and features till the end of 2025.
+
+### From 2.x to 3.x
+
+Version 3.x supports Laravel 12 and 13 only, and moves the namespace from `ToneflixCode\Cuttly` to `Toneflix\Cuttly`. The package is also renamed from `toneflix-code/cuttly-laravel` to `toneflix/cuttly-laravel`, so run `composer remove toneflix-code/cuttly-laravel && composer require toneflix/cuttly-laravel`, then update your imports, for example `use Toneflix\Cuttly\Facades\Cuttly;`. Classes from the underlying `ToneflixCode\CuttlyPhp` library keep their namespace.
 
 ## Package Discovery
 
@@ -35,14 +39,14 @@ Laravel automatically discovers and publishes service providers but optionally a
 In the $providers array add the service providers for this package.
 
 ```php
-ToneflixCode\Cuttly\CuttlyServiceProvider::class
+Toneflix\Cuttly\CuttlyServiceProvider::class
 ```
 
 If you use Laravel >= 11, open your `bootstrap/providers.php` and the above line to the array.
 
 ```php
 return [
-    ToneflixCode\Cuttly\CuttlyServiceProvider::class,
+    Toneflix\Cuttly\CuttlyServiceProvider::class,
 ];
 ```
 
@@ -68,7 +72,7 @@ Where an API key has not not been provided, the library will throw a `ToneflixCo
 To shorten a URL simply call the `shorten(string)` method chained to the `regular()` method of the `Cuttly` instance passing the link you intend to shorten as the only parameter.
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 
 $link = 'https://toneflix.com.ng/learning';
 $data = Cuttly::regular()->shorten($link);
@@ -89,7 +93,7 @@ We have taken our time to ensure that while using this library, you have access 
 #### Example Usage
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 
 $link = 'https://toneflix.com.ng/learning';
 $data = Cuttly::regular()->name('toneflix101')->shorten($link);
@@ -102,7 +106,7 @@ Do note that `shorten()` should only be called at the end of the chain.
 The library also allows you to edit the short links you have created. To edit a link simply call the `edit(string)` method chained to the `regular()` method of the `Cuttly` instance passing the short link you intend to edit as the only parameter.
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 
 $link = 'https://cutt.ly/toneflix101';
 $data = Cuttly::regular()->edit($link);
@@ -120,7 +124,7 @@ Of course, the example above really does nothing and will throw a `ToneflixCode\
 #### Example Usage
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 
 $link = 'https://cutt.ly/toneflix101';
 $data = Cuttly::regular()->name('toneflix404')->userDomain()->unique(1)->edit($link);
@@ -133,7 +137,7 @@ The `edit()` method returns an instance of `ToneflixCode\CuttlyPhp\Builders\Base
 In order to access URL statistics call the `stats(string)` method chained to the `regular()` method of the `Cuttly` instance passing the short link you intend to get analytics of as the only parameter.
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 
 $link = 'https://cutt.ly/toneflix404';
 $data = Cuttly::regular()->stats($link);
@@ -146,7 +150,7 @@ The `stats()` method returns an instance of `ToneflixCode\CuttlyPhp\Builders\Sta
 To delete a short link call the `delete(string)` method chained to the `regular()` method of the `Cuttly` instance passing the short link you intend to get delete as the only parameter.
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 
 $link = 'https://cutt.ly/toneflix404';
 $data = Cuttly::regular()->delete($link);
@@ -163,7 +167,7 @@ TO use the Team API, instead of calling the `regular()` method on the `Cuttly` i
 ### Shorten Link
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 
 $link = 'https://toneflix.com.ng/learning';
 $data = Cuttly::team()->name('toneflix301')->shorten($link);
@@ -172,7 +176,7 @@ $data = Cuttly::team()->name('toneflix301')->shorten($link);
 ### Edit Short Link
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 
 $link = 'https://cutt.ly/toneflix301';
 $data = Cuttly::team()->edit($link);
@@ -181,7 +185,7 @@ $data = Cuttly::team()->edit($link);
 ### Link analytics
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 
 $link = 'https://cutt.ly/toneflix301';
 $data = Cuttly::team()->stats($link);
@@ -190,7 +194,7 @@ $data = Cuttly::team()->stats($link);
 ### Delete Short Link
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 
 $link = 'https://cutt.ly/toneflix404';
 $data = Cuttly::team()->delete($link);
@@ -211,7 +215,7 @@ The `ToneflixCode\CuttlyPhp\Exceptions\FailedRequestException` exception is thro
 When you hit an exception, you can handle it in whatever way is best for your use case.
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 use ToneflixCode\CuttlyPhp\Exceptions\FailedRequestException;
 
 try {
@@ -223,7 +227,7 @@ try {
 ```
 
 ```php
-use ToneflixCode\Cuttly\Facades\Cuttly;
+use Toneflix\Cuttly\Facades\Cuttly;
 use ToneflixCode\CuttlyPhp\Exceptions\InvalidApiKeyException;
 use ToneflixCode\CuttlyPhp\Exceptions\FailedRequestException;
 

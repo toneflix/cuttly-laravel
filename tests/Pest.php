@@ -11,7 +11,7 @@
 |
 */
 
-use ToneflixCode\Cuttly\Tests\TestCase;
+use Toneflix\Cuttly\Tests\TestCase;
 
 uses(TestCase::class)->in(__DIR__);
 
