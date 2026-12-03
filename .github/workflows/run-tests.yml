@@ -94,7 +94,7 @@ jobs:
         run: composer update --prefer-stable --prefer-dist --no-interaction
 
       - name: Execute live API tests
-        run: ./vendor/bin/pest --ci --display-errors --testdox --group=live
+        run: ./vendor/bin/pest --ci --display-errors --testdox --no-coverage --group=live
         env:
           CUTTLY_API_KEY: ${{ secrets.CUTTLY_API_KEY }}
           CUTTLY_TEAM_API_KEY: ${{ secrets.CUTTLY_TEAM_API_KEY }}
