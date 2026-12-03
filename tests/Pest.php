@@ -34,3 +34,15 @@ function loadEnv()
 
     $dotenv->safeLoad();
 }
+
+/**
+ * Pause before a live Cutt.ly test so its calls stay within the API's per-minute limit.
+ */
+function throttleLiveApi(): void
+{
+    $seconds = (int) getenv('CUTTLY_THROTTLE_SECONDS');
+
+    if ($seconds > 0) {
+        sleep($seconds);
+    }
+}
