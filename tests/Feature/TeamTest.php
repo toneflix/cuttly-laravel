@@ -2,7 +2,11 @@
 
 use Toneflix\Cuttly\Cuttly;
 
+uses()->group('live');
+
 beforeEach(function () {
+    throttleLiveApi();
+
     $this->link = 'https://facebook.com/marxemi';
 });
 
