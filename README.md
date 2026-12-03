@@ -13,8 +13,8 @@ Please refere to [Cutt.ly API Documentation](https://cutt.ly/cuttly-api) for det
 
 ## Requirements
 
-- [PHP >= 8.1](http://php.net/)
-- Laravel [^9.0](https://laravel.com/docs/9.x)|[^10.0](https://laravel.com/docs/10.x)|[^11.0](https://laravel.com/docs/11.x)
+- [PHP >= 8.2](http://php.net/) (Laravel 13 requires PHP >= 8.3)
+- Laravel [^12.0](https://laravel.com/docs/12.x)|[^13.0](https://laravel.com/docs/13.x)
 
 ## Installation
 
