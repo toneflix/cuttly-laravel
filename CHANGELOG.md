@@ -2,6 +2,15 @@
 
 All notable changes to `cuttly-laravel` will be documented in this file
 
+## 3.0.2 - 2026-12-24
+
+### What's Changed
+
+* ci: use latest major versions of actions by @3m1n3nc3 in https://github.com/toneflix/cuttly-laravel/pull/5
+* fix: retry live Cutt.ly tests refused by the rate limit by @3m1n3nc3 in https://github.com/toneflix/cuttly-laravel/pull/6
+
+**Full Changelog**: https://github.com/toneflix/cuttly-laravel/compare/3.0.1...3.0.2
+
 ## 3.0.1 - 2026-12-03
 
 ### What's Changed
