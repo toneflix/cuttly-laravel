@@ -13,6 +13,7 @@
 
 use Dotenv\Dotenv;
 use Toneflix\Cuttly\Tests\TestCase;
+use ToneflixCode\CuttlyPhp\Exceptions\FailedRequestException;
 
 uses(TestCase::class)->in(__DIR__);
 
@@ -44,5 +45,25 @@ function throttleLiveApi(): void
 
     if ($seconds > 0) {
         sleep($seconds);
+    }
+}
+
+/**
+ * Run a live Cutt.ly test, waiting out the rate limit and trying once more if Cutt.ly refuses it.
+ */
+function retryWhenThrottled(Closure $test): mixed
+{
+    try {
+        return $test();
+    } catch (FailedRequestException $exception) {
+        $seconds = (int) getenv('CUTTLY_THROTTLE_SECONDS');
+
+        if ($seconds <= 0 || ! str_contains($exception->getMessage(), 'Too many requests')) {
+            throw $exception;
+        }
+
+        sleep($seconds);
+
+        return $test();
     }
 }

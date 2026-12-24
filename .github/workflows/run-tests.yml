@@ -98,5 +98,5 @@ jobs:
         env:
           CUTTLY_API_KEY: ${{ secrets.CUTTLY_API_KEY }}
           CUTTLY_TEAM_API_KEY: ${{ secrets.CUTTLY_TEAM_API_KEY }}
-          # The Free plan allows 3 calls a minute and each live test makes up to 3
+          # Each live test makes up to 3 calls, so tests run a minute apart and a refused one waits and retries
           CUTTLY_THROTTLE_SECONDS: 61
