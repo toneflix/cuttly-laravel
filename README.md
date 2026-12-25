@@ -3,6 +3,7 @@
 [![Run Tests](https://github.com/toneflix/cuttly-laravel/actions/workflows/run-tests.yml/badge.svg)](https://github.com/toneflix/cuttly-laravel/actions/workflows/run-tests.yml)
 [![Latest Stable Version](https://img.shields.io/packagist/v/toneflix/cuttly-laravel.svg)](https://packagist.org/packages/toneflix/cuttly-laravel)
 [![Total Downloads](https://img.shields.io/packagist/dt/toneflix/cuttly-laravel.svg)](https://packagist.org/packages/toneflix/cuttly-laravel)
+[![Old Downloads](https://img.shields.io/packagist/dt/toneflix-code/cuttly-laravel.svg?label=Old+Downloads)](https://packagist.org/packages/toneflix/cuttly-laravel)
 [![License](https://img.shields.io/packagist/l/toneflix/cuttly-laravel.svg)](https://packagist.org/packages/toneflix/cuttly-laravel)
 [![PHP Version Require](https://img.shields.io/packagist/dependency-v/toneflix/cuttly-laravel/php)](https://packagist.org/packages/toneflix/cuttly-laravel)
 [![codecov](https://codecov.io/gh/toneflix/cuttly-laravel/graph/badge.svg?token=2O7aFulQ9P)](https://codecov.io/gh/toneflix/cuttly-laravel)
