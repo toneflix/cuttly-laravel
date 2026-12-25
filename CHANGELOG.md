@@ -2,6 +2,10 @@
 
 All notable changes to `cuttly-laravel` will be documented in this file
 
+## 3.0.3 - 2026-12-25
+
+**Full Changelog**: https://github.com/toneflix/cuttly-laravel/compare/3.0.2...3.0.3
+
 ## 3.0.2 - 2026-12-24
 
 ### What's Changed
